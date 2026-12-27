@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoMargin privacy</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="icon.png">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="icon.png" alt="AutoMargin"><span>AutoMargin</span></div>
+    <div class="lang">
+      <button type="button" data-lang="nl" class="active">NL</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+  <main>
+    <article data-copy="nl">
+      <h1>Privacybeleid</h1>
+      <p>Laatst bijgewerkt: 26 december 2026.</p>
+      <p>AutoMargin bewaart je voorraad, kosten, foto’s en notities lokaal op je iPhone of iPad. Er is geen AutoMargin-account en geen AutoMargin-server die deze gegevens ontvangt.</p>
+      <h2>RDW-opzoeken</h2>
+      <p>Als je een Nederlands kenteken opzoekt, stuurt de app dat kenteken naar de openbare RDW Open Data-dienst (opendata.rdw.nl) om voertuiggegevens op te halen. AutoMargin bewaart die gegevens daarna alleen op je apparaat.</p>
+      <h2>Spraak</h2>
+      <p>Microfoon en spraakherkenning worden alleen gebruikt als je een kostenpost inspreekt. De herkenning gebeurt op het apparaat wanneer iOS dat toelaat.</p>
+      <h2>Foto’s</h2>
+      <p>Een foto wordt alleen gelezen als je die zelf kiest via de fotokiezer.</p>
+      <h2>Aankopen</h2>
+      <p>Abonnementen lopen via Apple StoreKit. Apple verwerkt de betaling. AutoMargin ziet alleen of Pro actief is.</p>
+      <h2>Contact</h2>
+      <p>Vragen over privacy: zie de <a href="support.html">supportpagina</a>.</p>
+      <p><a href="index.html">Terug naar AutoMargin</a></p>
+    </article>
+    <article class="hidden" data-copy="en">
+      <h1>Privacy policy</h1>
+      <p>Last updated: 26 December 2026.</p>
+      <p>AutoMargin stores your inventory, expenses, photos and notes locally on your iPhone or iPad. There is no AutoMargin account and no AutoMargin server that receives this data.</p>
+      <h2>RDW lookup</h2>
+      <p>When you look up a Dutch plate, the app sends that plate to the public RDW Open Data service (opendata.rdw.nl) to fetch vehicle details. AutoMargin then keeps those details only on your device.</p>
+      <h2>Speech</h2>
+      <p>Microphone and speech recognition are used only when you dictate an expense. Recognition stays on device when iOS allows it.</p>
+      <h2>Photos</h2>
+      <p>A photo is read only when you pick it yourself.</p>
+      <h2>Purchases</h2>
+      <p>Subscriptions go through Apple StoreKit. Apple processes payment. AutoMargin only sees whether Pro is active.</p>
+      <h2>Contact</h2>
+      <p>Privacy questions: see the <a href="support.html">support page</a>.</p>
+      <p><a href="index.html">Back to AutoMargin</a></p>
+    </article>
+  </main>
+  <footer>© 2026 AutoMargin</footer>
+  <script>
+    const buttons = document.querySelectorAll(".lang button");
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-copy]").forEach(el => {
+        el.classList.toggle("hidden", el.getAttribute("data-copy") !== lang);
+      });
+      buttons.forEach(btn => btn.classList.toggle("active", btn.dataset.lang === lang));
+    }
+    buttons.forEach(btn => btn.addEventListener("click", () => setLang(btn.dataset.lang)));
+  </script>
+</body>
+</html>

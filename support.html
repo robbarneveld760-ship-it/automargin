@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoMargin support</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="icon.png">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="icon.png" alt="AutoMargin"><span>AutoMargin</span></div>
+    <div class="lang">
+      <button type="button" data-lang="nl" class="active">NL</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+  <main>
+    <article data-copy="nl">
+      <h1>Support</h1>
+      <p>Hulp bij AutoMargin, de iOS-app voor voorraad en echte nettowinst.</p>
+      <h2>Eerste stappen</h2>
+      <p>Voeg een auto toe, kies het btw-regime en boek kosten. Het dashboard toont de gerealiseerde nettowinst.</p>
+      <h2>RDW</h2>
+      <p>Kenteken opzoeken werkt voor Nederlandse platen en heeft internet nodig. Andere landen vul je handmatig in.</p>
+      <h2>Abonnement</h2>
+      <p>Gratis tot 2 auto’s. Pro: maandelijks of jaarlijks via Apple. Herstel aankopen via het betaalscherm of Instellingen.</p>
+      <h2>Contact</h2>
+      <p>Mail ons via <a href="mailto:robbyrobby23@hotmail.com">robbyrobby23@hotmail.com</a>. Vermeld je iOS-versie en wat je probeerde te doen.</p>
+      <p><a href="privacy.html">Privacybeleid</a> · <a href="index.html">Home</a></p>
+    </article>
+    <article class="hidden" data-copy="en">
+      <h1>Support</h1>
+      <p>Help for AutoMargin, the iOS app for inventory and true net profit.</p>
+      <h2>Getting started</h2>
+      <p>Add a car, choose the tax scheme and log expenses. The dashboard shows realized net profit.</p>
+      <h2>RDW</h2>
+      <p>Plate lookup works for Dutch plates and needs internet. Other countries are entered manually.</p>
+      <h2>Subscription</h2>
+      <p>Free for 2 cars. Pro is monthly or yearly through Apple. Restore purchases from the paywall or Settings.</p>
+      <h2>Contact</h2>
+      <p>Email us at <a href="mailto:robbyrobby23@hotmail.com">robbyrobby23@hotmail.com</a>. Include your iOS version and what you were trying to do.</p>
+      <p><a href="privacy.html">Privacy policy</a> · <a href="index.html">Home</a></p>
+    </article>
+  </main>
+  <footer>© 2026 AutoMargin</footer>
+  <script>
+    const buttons = document.querySelectorAll(".lang button");
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-copy]").forEach(el => {
+        el.classList.toggle("hidden", el.getAttribute("data-copy") !== lang);
+      });
+      buttons.forEach(btn => btn.classList.toggle("active", btn.dataset.lang === lang));
+    }
+    buttons.forEach(btn => btn.addEventListener("click", () => setLang(btn.dataset.lang)));
+  </script>
+</body>
+</html>
